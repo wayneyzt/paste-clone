@@ -219,7 +219,7 @@ Debug 构建支持以下调试参数：
 - `--sheet-snapshot <path>`：把当前详情 sheet 渲染为 PNG。
 - `--settings-snapshot <path>` / `--stack-snapshot <path>`：渲染设置或 Stack 面板。
 
-Debug 构建产物位于 `.build/xcode/Build/Products/Debug/PasteClone.app`。最终验收包：[dist/PasteClone-0.1.2-final.zip](dist/PasteClone-0.1.2-final.zip)（未签名，仅本机使用；已包含 2026-12-03 图片捕获、图标、方向键与 UI 修复）；历史候选包：[dist/PasteClone-0.1.0-acceptance.zip](dist/PasteClone-0.1.0-acceptance.zip)。
+Debug 构建产物位于 `.build/xcode/Build/Products/Debug/PasteClone.app`。最终验收包：[dist/PasteClone-0.1.3-final.zip](dist/PasteClone-0.1.3-final.zip)（未签名，仅本机使用；已包含 2026-12-03 图片捕获、图标、方向键、回车直贴与 UI 修复）；历史候选包：[dist/PasteClone-0.1.0-acceptance.zip](dist/PasteClone-0.1.0-acceptance.zip)。
 
 数据目录默认为 `~/Library/Application Support/PasteClone/`。测试使用 `PasteCloneCore` 的临时 SQLite，不会读写日常剪贴板历史。
 

@@ -166,7 +166,7 @@ struct PanelRootView: View {
                 }
                 .onSubmit {
                     searchFocused = false
-                    model.focusListRequest += 1
+                    Task { await model.copySelectedOrFirst() }
                 }
 
             if !model.searchText.isEmpty {
