@@ -1,0 +1,74 @@
+name: PasteClone
+
+options:
+  bundleIdPrefix: com.pasteclone
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: zh-Hans
+
+packages:
+  PasteCloneCore:
+    path: PasteCloneCore
+
+targets:
+  PasteClone:
+    type: application
+    platform: macOS
+    sources:
+      - path: PasteClone
+        excludes:
+          - Info.plist
+          - Resources/.keep
+    dependencies:
+      - package: PasteCloneCore
+    info:
+      path: PasteClone/Info.plist
+      properties:
+        CFBundleDisplayName: Paste Clone
+        CFBundleName: PasteClone
+        CFBundleShortVersionString: "0.1.2"
+        CFBundleVersion: "3"
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: "26.0"
+        LSUIElement: true
+        LSMultipleInstancesProhibited: true
+        NSHighResolutionCapable: true
+        NSHumanReadableCopyright: "Paste Clone — 本地剪贴板历史"
+        NSPrincipalClass: NSApplication
+        CFBundleIconFile: AppIcon.icns
+        CFBundleIconName: AppIcon
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pasteclone.app
+        PRODUCT_NAME: PasteClone
+        MARKETING_VERSION: "0.1.2"
+        CURRENT_PROJECT_VERSION: "3"
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        MACOSX_DEPLOYMENT_TARGET: "26.0"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGNING_ALLOWED: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: PasteClone/Info.plist
+        DEAD_CODE_STRIPPING: YES
+        COMBINE_HIDPI_IMAGES: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        Debug:
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+          GCC_OPTIMIZATION_LEVEL: "0"
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+          GCC_OPTIMIZATION_LEVEL: "s"
+
+schemes:
+  PasteClone:
+    build:
+      targets:
+        PasteClone: all
+    run:
+      config: Debug
+    archive:
+      config: Release
