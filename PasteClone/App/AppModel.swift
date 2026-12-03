@@ -222,7 +222,16 @@ final class AppModel: ObservableObject {
         isPanelVisible = true
         isPaused = PauseController.shared.isPaused
         accessibilityTrusted = AccessibilityService.isTrusted
-        activeTarget = targetTracker.source()
+        if let frontmost = NSWorkspace.shared.frontmostApplication,
+           frontmost.processIdentifier != ProcessInfo.processInfo.processIdentifier {
+            activeTarget = SourceApp(
+                bundleID: frontmost.bundleIdentifier,
+                name: frontmost.localizedName,
+                processIdentifier: frontmost.processIdentifier
+            )
+        } else {
+            activeTarget = targetTracker.source()
+        }
         focusSearchRequest += 1
         Task {
             await loadPinboards()

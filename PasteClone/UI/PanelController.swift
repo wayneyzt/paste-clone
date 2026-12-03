@@ -100,6 +100,8 @@ final class PanelController: NSObject, NSWindowDelegate {
         let reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
 
         model.panelDidShow()
+        NSApp.activate(ignoringOtherApps: true)
+        NSRunningApplication.current.activate(options: [.activateAllWindows])
         if reduceMotion {
             panel.alphaValue = 1
             panel.setFrame(finalFrame, display: false)
